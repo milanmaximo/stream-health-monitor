@@ -1,0 +1,99 @@
+{
+  "dashboard": {
+    "title": "Stream Health Monitor",
+    "tags": ["aws", "streaming", "monitoring"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "Stream Bitrate",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [
+          {
+            "expr": "stream_input_bitrate_bps",
+            "legendFormat": "{{channel_id}} - Pipeline {{pipeline}}"
+          }
+        ],
+        "yaxes": [
+          {"format": "bps", "label": "Bitrate"},
+          {"format": "short"}
+        ]
+      },
+      {
+        "title": "Stream Errors",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "targets": [
+          {
+            "expr": "rate(stream_output_errors_total[5m])",
+            "legendFormat": "{{channel_id}} - Errors/sec"
+          }
+        ]
+      },
+      {
+        "title": "CloudFront Requests",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "targets": [
+          {
+            "expr": "cloudfront_requests_total",
+            "legendFormat": "{{distribution_id}}"
+          }
+        ]
+      },
+      {
+        "title": "CloudFront Error Rate",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+        "targets": [
+          {
+            "expr": "cloudfront_error_rate_percent",
+            "legendFormat": "{{distribution_id}} - Error %"
+          }
+        ],
+        "alert": {
+          "conditions": [
+            {
+              "evaluator": {"params": [5], "type": "gt"},
+              "operator": {"type": "and"},
+              "query": {"params": ["A", "5m", "now"]},
+              "reducer": {"type": "avg"},
+              "type": "query"
+            }
+          ],
+          "name": "High Error Rate Alert"
+        }
+      },
+      {
+        "title": "Stream Health Status",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 24, "x": 0, "y": 16},
+        "targets": [
+          {
+            "expr": "stream_health_status",
+            "legendFormat": "{{stream_id}} - {{service}}"
+          }
+        ],
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "textMode": "value_and_name"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "red"},
+                {"value": 1, "color": "green"}
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "refresh": "30s",
+    "schemaVersion": 27,
+    "version": 1
+  }
+}
