@@ -58,7 +58,7 @@ class CloudWatchCollector:
                 latest = sorted(response['Datapoints'], key=lambda x: x['Timestamp'])[-1]
                 metrics['input_bitrate'] = latest['Average']
         except Exception as e:
-            print(f"Error fetching input bitrate: {e}")
+            print(f"Error fetching input bitrate for {channel_id}: {e}")
             metrics['input_bitrate'] = 0
 
         # Output errors
@@ -80,7 +80,7 @@ class CloudWatchCollector:
                 latest = sorted(response['Datapoints'], key=lambda x: x['Timestamp'])[-1]
                 metrics['output_errors'] = latest['Sum']
         except Exception as e:
-            print(f"Error fetching output errors: {e}")
+            print(f"Error fetching output errors for {channel_id}: {e}")
             metrics['output_errors'] = 0
 
         return metrics
