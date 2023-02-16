@@ -18,9 +18,9 @@ class Settings(BaseSettings):
     port: int = int(os.getenv("PORT", "8000"))
 
     # Monitoring
-    check_interval: int = 60  # seconds
-    alert_threshold_bitrate: int = 1000000  # 1 Mbps
-    alert_threshold_errors: int = 10
+    check_interval: int = int(os.getenv("CHECK_INTERVAL", "60"))
+    alert_threshold_bitrate: int = int(os.getenv("ALERT_THRESHOLD_BITRATE", "1000000"))
+    alert_threshold_errors: int = int(os.getenv("ALERT_THRESHOLD_ERRORS", "10"))
 
     # SNS Alerts
     sns_topic_arn: str = os.getenv("SNS_TOPIC_ARN", "")
